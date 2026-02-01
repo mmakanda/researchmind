@@ -7,6 +7,18 @@ LangGraph concept: Agents are state machines with nodes and edges
 - Edges = transitions between nodes
 - State = shared data that flows through the graph
 """
+
+from src.config import get_config
+from functools import lru_cache
+@lru_cache(maxsize=1)
+def get_llm():
+    config = get_config()
+    return ChatGroq(
+        api_key=config.GROQ_API_KEY,
+        model_name=config.LLM_MODEL,
+        temperature=config.LLM_TEMPERATURE,
+    )
+
 from typing import TypedDict, List, Dict, Any, Annotated
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -44,13 +56,6 @@ class AgentState(TypedDict):
     memory_results: List[Dict]  # Relevant past research
     confidence: str  # HIGH / MEDIUM / LOW
 
-# Initialize LLM (Groq with Llama 3.1 70B)
-# Why Groq: 800+ tokens/sec (vs OpenAI's ~50), free tier, same API interface
-llm = ChatGroq(
-    api_key=GROQ_API_KEY,
-    model_name=LLM_MODEL,
-    temperature=LLM_TEMPERATURE
-)
 
 # Initialize tools and memory
 tools = ResearchTools()
@@ -120,6 +125,7 @@ def planning_node(state: AgentState) -> AgentState:
         HumanMessage(content=planning_prompt)
     ]
     
+    llm = get_llm()
     response = llm.invoke(messages)
     plan_text = response.content
     
@@ -275,6 +281,7 @@ def synthesis_node(state: AgentState) -> AgentState:
         HumanMessage(content=synthesis_prompt)
     ]
     
+    llm = get_llm()	
     response = llm.invoke(messages)
     findings = response.content
     

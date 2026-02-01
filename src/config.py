@@ -59,7 +59,20 @@ def validate_config():
         )
     
     return True
+class Config:
+    GROQ_API_KEY: str
+    TAVILY_API_KEY: str
+    LLM_MODEL: str
+    LLM_TEMPERATURE: float
 
+def get_config() -> Config:
+    validate_config()
+    return Config(
+        GROQ_API_KEY=GROQ_API_KEY,
+        TAVILY_API_KEY=TAVILY_API_KEY,
+        LLM_MODEL=LLM_MODEL,
+        LLM_TEMPERATURE=LLM_TEMPERATURE,
+    )
 # Why this configuration approach:
 # - Environment variables: Secure, don't commit secrets
 # - Centralized config: Easy to modify, clear documentation
