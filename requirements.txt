@@ -1,0 +1,38 @@
+# Core AI and Agent Framework
+langgraph
+langchain
+langchain_groq
+langchain-groq
+
+# Search and Web Tools
+tavily-python
+playwright
+beautifulsoup4
+requests
+
+# Vector Database and Embeddings
+qdrant-client
+sentence-transformers
+
+# Document Processing
+pypdf
+python-docx
+python-pptx
+
+# Utilities
+python-dotenv
+tiktoken
+pydantic
+
+# UI and Visualization
+streamlit
+plotly
+pandas
+
+# Why these choices:
+# - langgraph: State-of-the-art agent framework with graph-based workflows
+# - groq: Fastest inference (800 tok/sec vs OpenAI's 50-100)
+# - tavily: Built specifically for AI agents (better than generic search APIs)
+# - qdrant: Lightweight vector DB, no complex setup needed
+# - sentence-transformers: Free, high-quality embeddings (no API costs)
+# - streamlit: Professional UI in minutes, perfect for demos

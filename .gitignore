@@ -1,0 +1,33 @@
+.env
+.env.local
+.env.*.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Project specific
+qdrant_storage/
+*.log
+*.sqlite
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
